@@ -28,7 +28,7 @@ Add the dependency:
 <dependency>
     <groupId>io.github.podal</groupId>
     <artifactId>sql</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
 </dependency>
 ```
 
@@ -36,15 +36,27 @@ Add the dependency:
 ### Gradle (Kotlin DSL)
 
 ```kotlin
-implementation("io.github.podal:sql:1.0.0")
+implementation("io.github.podal:sql:1.0.1")
 ```
 
 ### Gradle (Groovy)
 
 ```groovy
-implementation 'io.github.podal:sql:1.0.0'
+implementation 'io.github.podal:sql:1.0.1'
 ```
 
+### Docker
+
+```
+docker run -i podal/sql:all-1.0.1
+
+jshell> import sql.SQL;
+jshell> record Info(int nr){}
+jshell> SQL.connect("jdbc:sqlite:db");
+jshell> SQL.list(Info.class,"select 1 as nr");
+jshell> /exit
+
+``` 
 
 # Why?
 
@@ -275,6 +287,10 @@ SQL.create("""
     )
 """);
 ```
+
+## Docker
+
+[Read more](DOCKER.md)
 
 ---
 
